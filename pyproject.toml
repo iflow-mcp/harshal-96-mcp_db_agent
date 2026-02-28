@@ -1,0 +1,31 @@
+[project]
+name = "iflow-mcp_harshal-96-mcp_db_agent"
+version = "0.1.0"
+description = "MCP database Legal Agent - A legal database management server"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "llama-index",
+    "llama-index-llms-openai",
+    "llama-index-tools-mcp",
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "gradio",
+    "mcp",
+]
+
+[project.scripts]
+iflow-mcp_harshal-96-mcp_db_agent = "mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+packages = ["."]
+exclude = [
+    "templates/*",
+    "static/*",
+    "*.db",
+]

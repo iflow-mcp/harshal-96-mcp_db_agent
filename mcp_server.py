@@ -37,7 +37,7 @@ def get_all_cases() -> List[Dict]:
                 "description": case.description,
                 "client_id": case.client_id,
                 "lawyer_id": case.lawyer_id,
-                "created_at": str(case.created_at) if hasattr(case, 'created_at') else None
+                "date_created": str(case.date_created) if hasattr(case, 'date_created') else None
             }
             
             # Add client information if available
@@ -80,7 +80,7 @@ def get_case_by_id(case_id: int) -> Dict:
             "description": case.description,
             "client_id": case.client_id,
             "lawyer_id": case.lawyer_id,
-            "created_at": str(case.created_at) if hasattr(case, 'created_at') else None
+            "date_created": str(case.date_created) if hasattr(case, 'date_created') else None
         }
         
         # Add client information if available
@@ -424,7 +424,8 @@ def search_cases(query: str) -> List[Dict]:
     finally:
         db.close()
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server"""
     # Start the server
     print("🚀 Starting Legal Database MCP Server...")
 
@@ -445,3 +446,6 @@ if __name__ == "__main__":
     print('Check "http://localhost:3000/sse" for the server status')
     
     mcp.run(args.server_type)
+
+if __name__ == "__main__":
+    main()
